@@ -992,6 +992,23 @@ section {
 }
 
 /* ═══════════════════════════════
+   CONTACT
+═══════════════════════════════ */
+#contato {
+  background: var(--ink);
+  scroll-margin-top: 64px;
+}
+#contato .rede-link { flex-wrap: wrap; }
+#contato .rede-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+#contato .rede-url {
+  color: var(--text);
+  font-size: 16px;
+}
+
+/* ═══════════════════════════════
    FOOTER
 ═══════════════════════════════ */
 footer {
@@ -1066,6 +1083,7 @@ footer {
     <li><a href="#personagens">Personagens</a></li>
     <li><a href="#autores">Autores</a></li>
     <li><a href="#comprar">Adquirir</a></li>
+    <li><a href="#contato">Contato</a></li>
   </ul>
   <a href="#comprar" class="nav-cta">Adquirir</a>
   <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -1444,6 +1462,28 @@ footer {
   </div>
 </section>
 
+<!-- ══ CONTACT ══ -->
+<section id="contato" aria-labelledby="contato-titulo">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 id="contato-titulo" class="section-title" lang="en">Contact Us</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="redes-grid">
+      <a class="rede-link" href="mailto:joao@ugda.com.br">
+        <span class="rede-label">João Miranda de Camargo</span>
+        <span class="rede-url">joao@ugda.com.br</span>
+      </a>
+
+      <a class="rede-link" href="mailto:rafael@ugda.com.br">
+        <span class="rede-label">Rafael Guth Franco</span>
+        <span class="rede-url">rafael@ugda.com.br</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ══ FOOTER ══ -->
 <footer>
   <span class="footer-logo">Uma Guerra do Amanhã</span>
@@ -1525,8 +1565,16 @@ revealEls.forEach(el => revealObserver.observe(el));
 })();
 
 /* ── Mobile nav ── */
+const mobileNavLinks = document.querySelector('.nav-links');
+mobileNavLinks.addEventListener('click', (event) => {
+  if (mobileNavLinks._open && event.target.closest('a')) {
+    mobileNavLinks.removeAttribute('style');
+    mobileNavLinks._open = false;
+  }
+});
+
 document.getElementById('hamburger').addEventListener('click', function() {
-  const links = document.querySelector('.nav-links');
+  const links = mobileNavLinks;
   if (!links._open) {
     links.style.cssText = `
       display:flex; flex-direction:column; gap:0;
@@ -1537,7 +1585,7 @@ document.getElementById('hamburger').addEventListener('click', function() {
     `;
     links._open = true;
   } else {
-    links.style.display = 'none';
+    links.removeAttribute('style');
     links._open = false;
   }
 });
